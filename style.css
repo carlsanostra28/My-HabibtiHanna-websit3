@@ -1,0 +1,273 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Segoe UI', sans-serif, 'Roboto', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, #2a3b52, #19324b); /* Background gradient */
+  color: #ffffff;
+  position: relative;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('https://www.transparenttextures.com/patterns/diamond-sky.png'); /* Soft background texture */
+  opacity: 0.15;
+  z-index: -1;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+h1 {
+  margin-top: 60px;
+  font-size: 3.2em;
+  color: #ffccd5;
+  text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+h2 {
+  font-size: 1.5em;
+  color: #ffd6e0;
+  font-weight: 300;
+  margin-top: 10px;
+}
+
+.message {
+  font-size: 1.2em;
+  line-height: 1.6;
+  color: #fff;
+  text-align: left;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  margin: 20px auto;
+  width: 80%;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+.button {
+  display: inline-block;
+  margin: 20px 10px;
+  padding: 12px 30px;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 1.1em;
+  background: #ff6f91;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+
+.button:hover {
+  transform: scale(1.05);
+  background: #ff4d6d;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+.card {
+  border-radius: 20px;
+  padding: 25px;
+  max-width: 800px;
+  margin: 30px auto;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  user-select: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(120vh); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  color: #ff8fab;
+  font-size: 18px;
+  pointer-events: none;
+  animation: floatUp linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+body.home {
+  background: linear-gradient(to bottom, #0b1d26, #1c3b4a);
+  color: #ffffff;
+}
+
+body.home .card {
+  background: rgba(255, 255, 255, 0.08); 
+  padding: 60px; 
+  max-width: 900px; 
+  margin: 50px auto; 
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3); 
+  border-radius: 25px; 
+}
+
+body.home .button {
+  background: #ff4d6d;
+}
+
+.countdown {
+  font-size: 3em; 
+  margin-top: 15px;
+  position: relative;
+  display: inline-block;
+  animation: sparkle 1.2s infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { text-shadow: 0 0 5px #fff, 0 0 10px #ff4d6d; }
+  50% { text-shadow: 0 0 10px #fff, 0 0 20px #ff4d6d, 0 0 30px #ff85a2; }
+}
+
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  user-select: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(120vh); }
+}
+
+body.romantic {
+  background: linear-gradient(to bottom, #2b0a1f, #4b1234);
+  color: #ffe6ec;
+}
+
+body.romantic .card {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.romantic h1 {
+  color: #ffb3c6;
+}
+
+body.romantic h2 {
+  color: #ffd6e0;
+}
+
+body.romantic .button {
+  background: #ff6f91;
+}
+
+.star {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  color: white;
+  font-size: 12px;
+  opacity: 0;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+}
+
+.star:nth-child(odd) {
+  animation-duration: 2.5s;
+}
+
+.star:nth-child(even) {
+  animation-duration: 3s;
+}
+
+@media screen and (max-width: 768px) {
+  h1 {
+    font-size: 2em;
+  }
+  
+  h2 {
+    font-size: 1.5em;
+  }
+  
+  .message {
+    font-size: 1em;
+    padding: 15px;
+  }
+
+  .card {
+    padding: 20px;
+    max-width: 90%;
+  }
+
+  .button {
+    font-size: 1em;
+    padding: 10px 20px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  h1 {
+    font-size: 1.6em;
+  }
+
+  h2 {
+    font-size: 1.2em;
+  }
+  
+  .message {
+    font-size: 0.9em;
+    padding: 10px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .button {
+    font-size: 0.9em;
+    padding: 8px 15px;
+  }
+}

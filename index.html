@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Christmas Countdown ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #2a3b52, #19324b); 
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif, 'Roboto', sans-serif;
+      text-align: center;
+    }
+
+    .login-form {
+      margin-top: 100px;
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .login-form input {
+      padding: 10px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .login-form button {
+      padding: 10px;
+      background-color: #ff6f91;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-form button:hover {
+      background-color: #ff4d6d;
+    }
+
+    .error-message {
+      color: red;
+      margin-top: 20px;
+    }
+
+    .card {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+
+<body class="home fade-in">
+  <div class="login-form" id="loginForm">
+    <h2>Login</h2>
+    <form id="loginFormElement">
+      <input type="text" id="username" placeholder="Enter your name" required />
+      <input type="password" id="password" placeholder="Enter password" required />
+      <button type="submit">Login</button>
+    </form>
+    <p class="error-message" id="error-message"></p>
+  </div>
+
+  <div class="card" id="countdownCard">
+    <h1>🎄 Merry Christmas, my habibti Hanna ❤️</h1>
+    <h2>Something special is coming ✨</h2>
+    <div class="countdown" id="countdown"></div>
+    <a href="story.html" class="button">Next →</a>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("loginFormElement").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim(); 
+      const password = document.getElementById("password").value.trim(); 
+      const correctPassword = "122025";  // Correct password
+      const correctUsername = "Hanna";  // Correct username
+
+      if (username === correctUsername && password === correctPassword) {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("countdownCard").style.display = "block";
+      } else {
+        document.getElementById("error-message").textContent = "Incorrect username or password. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>
